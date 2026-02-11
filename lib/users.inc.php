@@ -61,10 +61,12 @@ function get_user_polaroids($uid, $options = [])
 
     // $data = json_decode($content, true);
 
-    $hash = '?'.md5(json_encode(get_reglages()));
+    $hash = '?'.md5(json_encode(get_reglages()).date('Y-m-d-H'));
+
+	$url = URL_PHOTOS . 'polaroid/size/big/' . $anonyme . $uid . '.jpg'.$hash;
 
 	$ret = [
-        'big' => URL_PHOTOS . 'polaroid/size/big/' . $anonyme . $uid . '.jpg'.$hash,
+        'big' => $url,
     ];
 
     if ($micro) {
@@ -89,7 +91,9 @@ function is_birthday($user)
 }
 function get_users($delay = 15, $options = [])
 {
-    $data = get_content('https://tickets.coworking-metz.fr/api/current-members?key=' . TICKET_TOKEN . '&delay=' . $delay, 15 * UNE_MINUTE);
+	$api = 'https://tickets.coworking-metz.fr/api/current-members?key=' . TICKET_TOKEN . '&delay=' . $delay;
+
+    $data = get_content($api, 15 * UNE_MINUTE);
     $users = json_decode($data, true);
     $users = array_merge($users, getVisitesToday());
 
@@ -130,7 +134,7 @@ function getVisitesToday()
     $visites = array_map(function ($user) {
         $user['visiteur'] = true;
         return $user;
-    }, array_filter($ret, function ($user) {
+    }, array_filter($ret??[], function ($user) {
         return $user['visite'] == date('Y-m-d');
     }));
 

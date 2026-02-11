@@ -18,13 +18,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
-    console.log('Tirage du jour ' + date)
+    console.log('Tirage du jour ' + date, data)
 
 
     if (data.tirage) {
         const gagnant = document.querySelector('.user[data-id="' + data.tirage + '"]')
-        gagnant.dataset.gagnant = true;
-        bravo(gagnant)
+		if(!gagnant) 
+			console.log('Le gagnant n\'est plus présent au coworking');
+		else {
+			gagnant.dataset.gagnant = true;
+			bravo(gagnant)
+		}
         return console.log(`Tirage déjà fait pour le ${date}`);
     }
 	if (!master) {
